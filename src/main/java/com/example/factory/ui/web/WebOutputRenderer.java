@@ -21,30 +21,30 @@ import com.example.factory.ui.Output;
 public class WebOutputRenderer implements Output {
 
     // Shared adapters — same ones used by Console and Swing
-    private final OutputAdapter<String>  stringAdapter = new ResultToStringAdapter();
-    private final OutputAdapter<Integer> intAdapter    = new ResultToIntAdapter();
+//    private final OutputAdapter<String>  stringAdapter = new ResultToStringAdapter();
+//    private final OutputAdapter<Integer> intAdapter    = new ResultToIntAdapter();
 
-    private CalculationResult lastResult;
+    private String lastResult;
 
     @Override
-    public void render(CalculationResult result) {
+    public void render(String result) {
         this.lastResult = result;
     }
 
-    /** e.g. "ADD: 8.0" */
-    public String getFormattedString() {
-        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
-        return stringAdapter.adapt(lastResult);
-    }
+//    /** e.g. "ADD: 8.0" */
+//    public String getFormattedString() {
+//        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
+//        return stringAdapter.adapt(lastResult);
+//    }
 
-    /** e.g. 8  (truncates decimals) */
-    public int getTruncatedInt() {
-        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
-        return intAdapter.adapt(lastResult);
-    }
+//    /** e.g. 8  (truncates decimals) */
+//    public int getTruncatedInt() {
+//        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
+//        return intAdapter.adapt(lastResult);
+//    }
 
-    /** Raw result, kept for backwards compatibility. */
-    public CalculationResult getLastResult() {
-        return lastResult;
-    }
+//    /** Raw result, kept for backwards compatibility. */
+//    public CalculationResult getLastResult() {
+//        return lastResult;
+//    }
 }
