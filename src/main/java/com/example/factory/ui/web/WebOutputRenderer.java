@@ -27,7 +27,7 @@ public class WebOutputRenderer implements Output {
     private String lastResult;
 
     @Override
-    public void render(String result) {
+    public void render(String result,String description) {
         this.lastResult = result;
     }
 

@@ -17,13 +17,11 @@ import com.example.factory.ui.Output;
  */
 public class ConsoleOutputRenderer implements Output {
 
-    private final OutputAdapter<String> stringAdapter = new ResultToStringAdapter();
-    private final OutputAdapter<Integer> intAdapter   = new ResultToIntAdapter();
 
     @Override
-    public void render(String result) {
+    public void render(String result, String description) {
         // Default string format via adapter
-        System.out.println("=== Resultado ===");
+        System.out.println(description);
         System.out.println(result);
 
     }
