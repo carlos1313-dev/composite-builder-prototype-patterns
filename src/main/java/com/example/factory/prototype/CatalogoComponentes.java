@@ -26,28 +26,28 @@ public class CatalogoComponentes {
         // Motores base
         prototipos.put("motor.base", new Pieza(
             "Motor Base", 180.5, 3500.00,
-            "Motor de 4 cilindros estándar", "Hierro fundido"
+            "Motor de 4 cilindros estandar", "Hierro fundido"
         ));
         
         prototipos.put("motor.v6", new Pieza(
             "Motor V6", 220.0, 5800.00,
-            "Motor V6 de alto rendimiento", "Aleación de aluminio"
+            "Motor V6 de alto rendimiento", "Aleacion de aluminio"
         ));
         
         prototipos.put("motor.electrico", new Pieza(
-            "Motor Eléctrico", 150.0, 7200.00,
-            "Motor eléctrico de última generación", "Materiales compuestos"
+            "Motor Electrico", 150.0, 7200.00,
+            "Motor electrico de última generacion", "Materiales compuestos"
         ));
         
         // Transmisiones
         prototipos.put("transmision.manual", new Pieza(
-            "Transmisión Manual 5v", 45.0, 1200.00,
+            "Transmision Manual 5v", 45.0, 1200.00,
             "Caja manual de 5 velocidades", "Acero"
         ));
         
         prototipos.put("transmision.automatica", new Pieza(
-            "Transmisión Automática 8v", 55.0, 2800.00,
-            "Caja automática de 8 velocidades", "Acero reforzado"
+            "Transmision Automatica 8v", 55.0, 2800.00,
+            "Caja automatica de 8 velocidades", "Acero reforzado"
         ));
         
         // Sistemas de seguridad
@@ -61,22 +61,22 @@ public class CatalogoComponentes {
         ));
         seguridadBase.agregarComponente(new Pieza(
             "Sistema ABS", 3.5, 450.00,
-            "Frenos antibloqueo", "Electrónica/metal"
+            "Frenos antibloqueo", "Electronica/metal"
         ));
         prototipos.put("seguridad.base", seguridadBase);
         
         // Paquetes de confort
         Modulo confortBase = new Modulo(
             "Paquete Confort", 
-            "Aire acondicionado y elevalunas eléctricos"
+            "Aire acondicionado y elevalunas electricos"
         );
         confortBase.agregarComponente(new Pieza(
             "Aire Acondicionado", 15.0, 950.00,
             "Climatizador manual", "Varios materiales"
         ));
         confortBase.agregarComponente(new Pieza(
-            "Elevalunas Eléctricos", 4.0, 350.00,
-            "Ventanillas eléctricas", "Electrónica"
+            "Elevalunas Electricos", 4.0, 350.00,
+            "Ventanillas electricas", "Electronica"
         ));
         prototipos.put("confort.base", confortBase);
         
@@ -86,16 +86,16 @@ public class CatalogoComponentes {
             "Cuero, techo solar y sistema de sonido premium"
         );
         paqueteLujo.agregarComponente(new Pieza(
-            "Tapicería Cuero", 10.0, 1500.00,
+            "Tapiceraa Cuero", 10.0, 1500.00,
             "Asientos de cuero genuino", "Cuero"
         ));
         paqueteLujo.agregarComponente(new Pieza(
             "Techo Solar", 12.0, 1200.00,
-            "Techo solar panorámico", "Vidrio/metal"
+            "Techo solar panoramico", "Vidrio/metal"
         ));
         paqueteLujo.agregarComponente(new Pieza(
             "Sistema Sonido Premium", 8.0, 1800.00,
-            "Sistema de audio con 12 altavoces", "Electrónica"
+            "Sistema de audio con 12 altavoces", "Electronica"
         ));
         prototipos.put("lujo.paquete", paqueteLujo);
         
@@ -109,8 +109,8 @@ public class CatalogoComponentes {
             "Amortiguadores para terreno accidentado", "Acero reforzado"
         ));
         paqueteOffRoad.agregarComponente(new Pieza(
-            "Protección Carter", 8.0, 280.00,
-            "Protección inferior del motor", "Acero"
+            "Proteccion Carter", 8.0, 280.00,
+            "Proteccion inferior del motor", "Acero"
         ));
         paqueteOffRoad.agregarComponente(new Pieza(
             "Gancho Remolque", 5.0, 180.00,

@@ -4,10 +4,6 @@
  */
 package com.example.factory.ui.web;
 
-import com.example.factory.adapter.output.OutputAdapter;
-import com.example.factory.adapter.output.ResultToIntAdapter;
-import com.example.factory.adapter.output.ResultToStringAdapter;
-import com.example.factory.model.CalculationResult;
 import com.example.factory.ui.Output;
 
 /**
@@ -30,21 +26,9 @@ public class WebOutputRenderer implements Output {
     public void render(String result,String description) {
         this.lastResult = result;
     }
+    
+    public String getLastResult() {
+        return lastResult;
+    }
 
-//    /** e.g. "ADD: 8.0" */
-//    public String getFormattedString() {
-//        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
-//        return stringAdapter.adapt(lastResult);
-//    }
-
-//    /** e.g. 8  (truncates decimals) */
-//    public int getTruncatedInt() {
-//        if (lastResult == null) throw new IllegalStateException("No result rendered yet.");
-//        return intAdapter.adapt(lastResult);
-//    }
-
-//    /** Raw result, kept for backwards compatibility. */
-//    public CalculationResult getLastResult() {
-//        return lastResult;
-//    }
 }
