@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *   operands  : "3.5,2"   (two numbers separated by comma)
  *   inputMode : "string" / "integer"   (default: "string")
  *   operation : add / subtract / multiplication / division
- */
+ *
 @Controller
 @CrossOrigin(origins = "*")
 public class CalculatorController {
@@ -80,3 +80,4 @@ public class CalculatorController {
                );
     }
 }
+*/
