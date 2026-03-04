@@ -4,8 +4,6 @@
  */
 package com.example.factory.ui;
 
-import com.example.factory.model.CalculationResult;
-
 /**
  *
  * @author sangr
