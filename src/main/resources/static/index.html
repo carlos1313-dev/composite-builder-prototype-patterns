@@ -2,133 +2,470 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Calculadora</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Ensambladora de Vehiculos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #0a0a0a;
+            --surface:  #111;
+            --card:     #161616;
+            --border:   #222;
+            --accent:   #e8b800;
+            --accent2:  #ff4400;
+            --text:     #eee;
+            --muted:    #666;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-image:
+                radial-gradient(ellipse at 10% 0%, rgba(232,184,0,.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 90% 100%, rgba(255,68,0,.05) 0%, transparent 60%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: .9rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin-top: .4rem;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+        }
+
+        .card h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: .6rem;
+        }
+
+        /* Tipos de vehiculo */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .vehicle-btn {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem .8rem;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+            transition: border-color .2s, background .2s;
+        }
+
+        .vehicle-btn:hover { border-color: var(--accent); }
+        .vehicle-btn.selected {
+            border-color: var(--accent);
+            background: rgba(232,184,0,.08);
+        }
+
+        .vehicle-btn .icon { font-size: 2rem; display: block; margin-bottom: .5rem; }
+        .vehicle-btn .label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .vehicle-btn .price {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: .2rem;
+        }
+
+        /* Campos */
+        .field { margin-bottom: 1rem; }
+        .field label {
+            display: block;
+            font-size: .8rem;
+            color: var(--muted);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: .4rem;
+        }
+        .field input, .field select {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            padding: .6rem .9rem;
+            font-size: .95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color .2s;
+        }
+        .field input:focus, .field select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .toggle-field {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+
+        .toggle-field input[type=checkbox] {
+            width: 18px; height: 18px;
+            accent-color: var(--accent);
+        }
+
+        /* Piezas extra */
+        .pieza-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: .8rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .6rem;
+            position: relative;
+        }
+
+        .pieza-item .remove-btn {
+            position: absolute;
+            top: .6rem; right: .6rem;
+            background: transparent;
+            border: none;
+            color: var(--accent2);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .add-btn {
+            background: transparent;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            padding: .7rem;
+            width: 100%;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            transition: border-color .2s, color .2s;
+            margin-top: .4rem;
+        }
+        .add-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Boton principal */
+        .submit-btn {
+            width: 100%;
+            padding: .9rem;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .submit-btn:hover { background: #ffd000; }
+        .submit-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+        /* Resultado */
+        #output { margin-top: 1.5rem; }
+
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.8rem;
+            animation: fadeIn .4s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; } }
+
+        .result-card h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            color: var(--accent);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .color-badge {
+            display: inline-block;
+            background: rgba(232,184,0,.1);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: .2rem .8rem;
+            font-size: .8rem;
+            color: var(--accent);
+            margin: .5rem 0 1rem;
+        }
+
+        .tree { margin: 1rem 0; }
+
+        .node-modulo {
+            padding: .4rem .6rem;
+            margin: .2rem 0;
+            background: rgba(232,184,0,.05);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: .9rem;
+        }
+
+        .node-pieza {
+            padding: .3rem .6rem;
+            margin: .2rem 0;
+            border-left: 2px solid var(--border);
+            border-radius: 0 4px 4px 0;
+            font-size: .85rem;
+            color: #ccc;
+        }
+
+        .meta { color: var(--muted); font-size: .8rem; }
+
+        .totals {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: .05em;
+        }
+
+        .totals strong { color: var(--accent); font-size: 1.3rem; }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: .9rem;
+            letter-spacing: .1em;
+        }
+
+        @media (max-width: 600px) {
+            .vehicle-grid { grid-template-columns: 1fr; }
+            .pieza-item   { grid-template-columns: 1fr; }
+            .totals       { flex-direction: column; gap: .5rem; }
+        }
+    </style>
 </head>
 <body>
-<div class="card">
-    <h1>Calculadora</h1>
-    <form id="calcForm">
 
-        <!-- Selector de modo — igual que Swing con showOptionDialog -->
-        <div class="field">
-            <label>Modo de entrada</label>
-            <select name="inputMode" id="inputMode" onchange="toggleMode()">
-                <option value="string">Texto separado por coma (ej: 3.5,2)</option>
-                <option value="integer">Dos campos enteros</option>
-            </select>
-        </div>
+<header>
+    <h1>AutoFactory</h1>
+    <p>Sistema de ensamblaje de vehiculos</p>
+</header>
 
-        <!-- Modo string: un solo campo, StringToDoubleAdapter en backend -->
-        <div id="modeString">
-            <div class="field">
-                <label>Operandos</label>
-                <input type="text"
-                       id="fieldComma"
-                       placeholder="3.5,2">
-                <small style="color:#888">Dos números separados por coma</small>
+<div class="container">
+
+    <!-- Tipo de vehiculo -->
+    <div class="card">
+        <h2>01 - Selecciona el tipo de vehiculo</h2>
+        <div class="vehicle-grid">
+            <div class="vehicle-btn selected" onclick="selectVehicle(this, 'economico')">
+                <span class="icon">&#128664;</span>
+                <span class="label">Economico</span>
+                <span class="price">Desde $8,000</span>
+            </div>
+            <div class="vehicle-btn" onclick="selectVehicle(this, 'lujo')">
+                <span class="icon">&#127958;</span>
+                <span class="label">Lujo</span>
+                <span class="price">Desde $18,000</span>
+            </div>
+            <div class="vehicle-btn" onclick="selectVehicle(this, '4x4')">
+                <span class="icon">&#127981;</span>
+                <span class="label">4x4</span>
+                <span class="price">Desde $14,000</span>
             </div>
         </div>
+    </div>
 
-        <!-- Modo integer: dos campos separados, IntegerToDoubleAdapter en backend -->
-        <div id="modeInteger" style="display:none">
-            <div class="field">
-                <label>Primer entero</label>
-                <input type="number" id="fieldA" step="1">
-            </div>
-            <div class="field">
-                <label>Segundo entero</label>
-                <input type="number" id="fieldB" step="1">
-            </div>
-        </div>
-
-        <!-- Campo oculto — siempre envía "número,número" al controller -->
-        <input type="hidden" name="operands" id="operands">
+    <!-- Configuracion base -->
+    <div class="card">
+        <h2>02 - Configuracion base</h2>
 
         <div class="field">
-            <label>Operación</label>
-            <select name="operation">
-                <option value="add">Suma</option>
-                <option value="subtract">Resta</option>
-                <option value="multiplication">Multiplicación</option>
-                <option value="division">División</option>
-                <option value="legacy-add">Suma (legacy)</option>
-            </select>
+            <label>Color del vehiculo</label>
+            <input type="text" id="color" placeholder="Ej: Negro perla, Rojo fuego">
         </div>
 
-        <button type="submit">Calcular</button>
-    </form>
+        <div id="paqueteField" class="field" style="display:none">
+            <div class="toggle-field">
+                <input type="checkbox" id="paqueteOpcional">
+                <label for="paqueteOpcional" id="paqueteLabel">Incluir paquete opcional</label>
+            </div>
+        </div>
+    </div>
 
+    <!-- Piezas extra — Composite -->
+    <div class="card">
+        <h2>03 - Componentes extra (Composite)</h2>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">
+            Agrega piezas individuales al vehiculo. Cada una se suma al arbol de componentes.
+        </p>
+        <div id="piezasContainer"></div>
+        <button class="add-btn" onclick="agregarPieza()">+ Agregar pieza</button>
+    </div>
+
+    <!-- Ensamblar -->
+    <button class="submit-btn" onclick="ensamblar()">Ensamblar vehiculo</button>
+
+    <!-- Resultado -->
     <div id="output"></div>
+
 </div>
 
 <script>
-    // Alterna la vista igual que Swing alterna entre adapters
-    function toggleMode() {
-        const mode = document.getElementById('inputMode').value;
-        document.getElementById('modeString').style.display  = mode === 'string'  ? 'block' : 'none';
-        document.getElementById('modeInteger').style.display = mode === 'integer' ? 'block' : 'none';
+    let tipoSeleccionado = 'economico';
+    let piezaCount = 0;
+
+    function selectVehicle(btn, tipo) {
+        document.querySelectorAll('.vehicle-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        tipoSeleccionado = tipo;
+
+        const paqueteField = document.getElementById('paqueteField');
+        const paqueteLabel = document.getElementById('paqueteLabel');
+
+        if (tipo === 'lujo') {
+            paqueteField.style.display = 'block';
+            paqueteLabel.textContent   = 'Incluir paquete Premium (cuero, techo solar, sonido)';
+        } else if (tipo === '4x4') {
+            paqueteField.style.display = 'block';
+            paqueteLabel.textContent   = 'Incluir paquete Off-Road (suspension, carter, gancho)';
+        } else {
+            paqueteField.style.display = 'none';
+            document.getElementById('paqueteOpcional').checked = false;
+        }
     }
 
-    document.getElementById('calcForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
+    function agregarPieza() {
+        const id = piezaCount++;
+        const container = document.getElementById('piezasContainer');
+        const div = document.createElement('div');
+        div.className = 'pieza-item';
+        div.id = 'pieza-' + id;
+        div.innerHTML = `
+            <button class="remove-btn" onclick="removePieza(${id})">&#10005;</button>
+            <div class="field">
+                <label>Nombre</label>
+                <input type="text" name="piezaNombre" placeholder="Ej: Spoiler deportivo">
+            </div>
+            <div class="field">
+                <label>Material</label>
+                <input type="text" name="piezaMaterial" placeholder="Ej: Fibra de carbono">
+            </div>
+            <div class="field">
+                <label>Peso (kg)</label>
+                <input type="number" name="piezaPeso" step="0.1" placeholder="Ej: 2.5">
+            </div>
+            <div class="field">
+                <label>Costo ($)</label>
+                <input type="number" name="piezaCosto" step="0.01" placeholder="Ej: 350.00">
+            </div>
+            <div class="field" style="grid-column: span 2">
+                <label>Descripcion</label>
+                <input type="text" name="piezaDesc" placeholder="Descripcion breve">
+            </div>
+        `;
+        container.appendChild(div);
+    }
 
-        const mode = document.getElementById('inputMode').value;
-        let operandsValue;
+    function removePieza(id) {
+        document.getElementById('pieza-' + id).remove();
+    }
 
-        if (mode === 'integer') {
-            // Dos campos enteros → construye "a,b" para que
-            // IntegerToDoubleAdapter lo procese en el backend
-            const a = document.getElementById('fieldA').value.trim();
-            const b = document.getElementById('fieldB').value.trim();
+    async function ensamblar() {
+        const color = document.getElementById('color').value.trim();
+        if (!color) { alert('Indica el color del vehiculo.'); return; }
 
-            if (!a || !b) {
-                showError('Completa ambos campos enteros.');
-                return;
+        const btn = document.querySelector('.submit-btn');
+        btn.disabled = true;
+        document.getElementById('output').innerHTML =
+            '<div class="loading">Ensamblando vehiculo...</div>';
+
+        // Recoger piezas extra
+        const params = new URLSearchParams();
+        params.append('tipoVehiculo', tipoSeleccionado);
+        params.append('color', color);
+        params.append('paqueteOpcional',
+            document.getElementById('paqueteOpcional').checked);
+
+        // Piezas — envia arrays con el mismo nombre de parametro
+        document.querySelectorAll('.pieza-item').forEach(item => {
+            const nombre   = item.querySelector('[name=piezaNombre]').value.trim();
+            const material = item.querySelector('[name=piezaMaterial]').value.trim();
+            const peso     = item.querySelector('[name=piezaPeso]').value.trim();
+            const costo    = item.querySelector('[name=piezaCosto]').value.trim();
+            const desc     = item.querySelector('[name=piezaDesc]').value.trim();
+
+            if (nombre && peso && costo) {
+                params.append('piezaNombre',   nombre);
+                params.append('piezaMaterial', material);
+                params.append('piezaPeso',     peso);
+                params.append('piezaCosto',    costo);
+                params.append('piezaDesc',     desc);
             }
-            if (!Number.isInteger(Number(a)) || !Number.isInteger(Number(b))) {
-                showError('En modo entero solo se permiten números sin decimales.');
-                return;
-            }
-
-            operandsValue = `${a},${b}`;
-
-        } else {
-            // Campo de texto → pasa directo a StringToDoubleAdapter en backend
-            const raw = document.getElementById('fieldComma').value.trim();
-
-            if (!raw) {
-                showError('Ingresa los operandos.');
-                return;
-            }
-
-            const parts = raw.split(',');
-            if (parts.length !== 2 || parts.some(p => p.trim() === '')) {
-                showError('Formato inválido. Usa: número,número (ej: 3.5,2)');
-                return;
-            }
-
-            operandsValue = raw;
-        }
-
-        // Inyecta el valor en el campo oculto antes de enviar
-        document.getElementById('operands').value = operandsValue;
-
-        const params = new URLSearchParams(new FormData(e.target));
-        const response = await fetch('/calculate', {
-            method: 'POST',
-            body: params
         });
 
-        document.getElementById('output').innerHTML = await response.text();
-    });
+        try {
+            const response = await fetch('/ensamblar', {
+                method: 'POST',
+                body: params
+            });
 
-    function showError(msg) {
-        document.getElementById('output').innerHTML =
-            `<div class="result">
-                <span class="label">Error</span>
-                <span class="value">${msg}</span>
-             </div>`;
+            if (!response.ok) throw new Error('Error del servidor: ' + response.status);
+            document.getElementById('output').innerHTML = await response.text();
+
+        } catch (err) {
+            document.getElementById('output').innerHTML =
+                '<div class="result-card"><p style="color:#ff4400">Error: ' +
+                err.message + '</p></div>';
+        } finally {
+            btn.disabled = false;
+        }
     }
 </script>
 </body>
