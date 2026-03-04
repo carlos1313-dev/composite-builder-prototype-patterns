@@ -24,7 +24,7 @@ public class SwingOutputRenderer implements Output {
 //    private final OutputAdapter<Integer> intAdapter    = new ResultToIntAdapter();
 
     @Override
-    public void render(String result) {
+    public void render(String result, String description) {
         // String adapter > formatted message
 //        String formatted = stringAdapter.adapt(result);
 
@@ -33,7 +33,7 @@ public class SwingOutputRenderer implements Output {
 
         JOptionPane.showMessageDialog(
             null,
-            "Salida:" + result + "\n",
+            description + " " + result + "\n",
             "Impresión",
             JOptionPane.INFORMATION_MESSAGE
         );
