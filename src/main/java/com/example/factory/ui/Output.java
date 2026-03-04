@@ -11,5 +11,5 @@ import com.example.factory.model.CalculationResult;
  * @author sangr
  */
 public interface Output { //OutputRenderer
-    void render(CalculationResult result);
+    void render(String result);
 }

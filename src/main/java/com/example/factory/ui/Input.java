@@ -9,6 +9,6 @@ package com.example.factory.ui;
  * @author sangr
  */
 public interface Input { //InputHandler
-    double[] getOperands();
-    String getOperationType();
+    String getInput(String description);
+//    String getOperationType();
 }

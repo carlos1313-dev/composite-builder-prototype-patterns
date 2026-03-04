@@ -20,23 +20,22 @@ import javax.swing.JOptionPane;
 public class SwingOutputRenderer implements Output {
 
     // Shared adapters — same ones used by ConsoleOutputRenderer
-    private final OutputAdapter<String>  stringAdapter = new ResultToStringAdapter();
-    private final OutputAdapter<Integer> intAdapter    = new ResultToIntAdapter();
+//    private final OutputAdapter<String>  stringAdapter = new ResultToStringAdapter();
+//    private final OutputAdapter<Integer> intAdapter    = new ResultToIntAdapter();
 
     @Override
-    public void render(CalculationResult result) {
+    public void render(String result) {
         // String adapter > formatted message
-        String formatted = stringAdapter.adapt(result);
+//        String formatted = stringAdapter.adapt(result);
 
         // Integer adapter > truncated value
-        int truncated = intAdapter.adapt(result);
+//        int truncated = intAdapter.adapt(result);
 
         JOptionPane.showMessageDialog(
             null,
-            "Resultado (String adapter): " + formatted + "\n" +
-            "Resultado (Integer adapter): " + truncated,
-            "Resultado",
+            "Salida:" + result + "\n",
+            "Impresión",
             JOptionPane.INFORMATION_MESSAGE
         );
-    }//hola
+    }
 }

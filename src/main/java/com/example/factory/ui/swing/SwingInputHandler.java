@@ -20,52 +20,29 @@ import javax.swing.JOptionPane;
 public class SwingInputHandler implements Input {
 
     // Shared adapters — same ones used by ConsoleInputHandler
-    private final InputAdapter<String> stringAdapter = new StringToDoubleAdapter();
-    private final InputAdapter<int[]>  intAdapter    = new IntegerToDoubleAdapter();
+//    private final InputAdapter<String> stringAdapter = new StringToDoubleAdapter();
+//    private final InputAdapter<int[]>  intAdapter    = new IntegerToDoubleAdapter();
 
     @Override
-    public double[] getOperands() {
-        String[] options = {"Texto (ej: 3.5,2)", "Enteros (ej: 4 y 7)"};
-        int choice = JOptionPane.showOptionDialog(
-            null,
-            "¿Cómo deseas ingresar los operandos?",
-            "Tipo de entrada",
-            JOptionPane.DEFAULT_OPTION,
-            JOptionPane.QUESTION_MESSAGE,
-            null, options, options[0]
-        );
+    public String getInput(String description) {
 
-        if (choice == 1) {
             // IntegerToDoubleAdapter
-            String a = JOptionPane.showInputDialog("Primer entero:");
-            String b = JOptionPane.showInputDialog("Segundo entero:");
-            if (a == null || b == null)
-                throw new IllegalStateException("Operación cancelada por el usuario.");
-            return intAdapter.adapt(new int[]{
-                Integer.parseInt(a.trim()),
-                Integer.parseInt(b.trim())
-            });
-        } else {
-            // StringToDoubleAdapter (default)
-            String raw = JOptionPane.showInputDialog("Ingresa los operandos separados por coma (ej: 3.5,2):");
-            if (raw == null)
-                throw new IllegalStateException("Operación cancelada por el usuario.");
-            return stringAdapter.adapt(raw.trim());
-        }
+            String input = JOptionPane.showInputDialog(description);
+            return input;
     }
 
-    @Override
-    public String getOperationType() {
-        String[] ops = {"add", "subtract", "multiplication", "division"};
-        String op = (String) JOptionPane.showInputDialog(
-            null,
-            "Selecciona la operación:",
-            "Operación",
-            JOptionPane.QUESTION_MESSAGE,
-            null, ops, ops[0]
-        );
-        if (op == null)
-            throw new IllegalStateException("Operación cancelada por el usuario.");
-        return op;
-    }//hola
+//    @Override
+//    public String getOperationType() {
+//        String[] ops = {"add", "subtract", "multiplication", "division"};
+//        String op = (String) JOptionPane.showInputDialog(
+//            null,
+//            "Selecciona la operación:",
+//            "Operación",
+//            JOptionPane.QUESTION_MESSAGE,
+//            null, ops, ops[0]
+//        );
+//        if (op == null)
+//            throw new IllegalStateException("Operación cancelada por el usuario.");
+//        return op;
+//    }//hola
 }

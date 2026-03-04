@@ -21,13 +21,10 @@ public class ConsoleOutputRenderer implements Output {
     private final OutputAdapter<Integer> intAdapter   = new ResultToIntAdapter();
 
     @Override
-    public void render(CalculationResult result) {
+    public void render(String result) {
         // Default string format via adapter
-        System.out.println("=== Resultado (String adapter) ===");
-        System.out.println(stringAdapter.adapt(result));
+        System.out.println("=== Resultado ===");
+        System.out.println(result);
 
-        // Integer format via adapter (truncates decimals)
-        System.out.println("=== Resultado (Integer adapter) ===");
-        System.out.println("Valor entero: " + intAdapter.adapt(result));
     }
 }
