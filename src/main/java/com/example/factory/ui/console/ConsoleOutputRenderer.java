@@ -4,10 +4,7 @@
  */
 package com.example.factory.ui.console;
 
-import com.example.factory.adapter.output.OutputAdapter;
-import com.example.factory.adapter.output.ResultToStringAdapter;
-import com.example.factory.adapter.output.ResultToIntAdapter;
-import com.example.factory.model.CalculationResult;
+
 import com.example.factory.ui.Output;
 
 /**

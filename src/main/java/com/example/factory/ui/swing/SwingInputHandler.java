@@ -5,9 +5,7 @@
 package com.example.factory.ui.swing;
 
 
-import com.example.factory.adapter.input.InputAdapter;
-import com.example.factory.adapter.input.StringToDoubleAdapter;
-import com.example.factory.adapter.input.IntegerToDoubleAdapter;
+
 import com.example.factory.ui.Input;
 import javax.swing.JOptionPane;
 

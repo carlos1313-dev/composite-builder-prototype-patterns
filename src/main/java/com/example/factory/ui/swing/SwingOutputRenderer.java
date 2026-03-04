@@ -4,10 +4,7 @@
  */
 package com.example.factory.ui.swing;
 
-import com.example.factory.adapter.output.OutputAdapter;
-import com.example.factory.adapter.output.ResultToStringAdapter;
-import com.example.factory.adapter.output.ResultToIntAdapter;
-import com.example.factory.model.CalculationResult;
+
 import com.example.factory.ui.Output;
 import javax.swing.JOptionPane;
 
