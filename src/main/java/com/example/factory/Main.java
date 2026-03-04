@@ -63,13 +63,13 @@ public class Main {
         Input input = factory.createInputHandler();
         Output output = factory.createOutputRenderer();
 
-        String   opType   = input.getOperationType();
-        double[] operands = input.getOperands();
+        //String   opType   = input.getOperationType();
+        //double[] operands = input.getOperands();
 
-        Operation operation = OperationFactory.create(opType);
-        double result = operation.execute(operands[0], operands[1]);
+        //Operation operation = OperationFactory.create(opType);
+        //double result = operation.execute(operands[0], operands[1]);
 
-        output.render(new CalculationResult(operation.getName(), result));
+        //output.render(new CalculationResult(operation.getName(), result));
     }
 }
 
